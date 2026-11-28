@@ -48,9 +48,10 @@ This runs:
 1. `composer install`
 2. Copies `.env.example` to `.env` (if missing)
 3. `php artisan key:generate`
-4. `php artisan migrate --force`
-5. `npm install`
-6. `npm run build`
+4. Creates `database/database.sqlite` (if missing)
+5. `php artisan migrate --force`
+6. `npm install`
+7. `npm run build`
 
 ---
 
@@ -152,12 +153,40 @@ Individual quality checks and fixers:
 
 ```bash
 composer lint               # Auto-fix code with Rector and Pint
-composer lint:check         # Check formatting & refactoring without modifying files
+composer lint:check         # Check formatting & refactoring without modifying files (Pint parallel + Rector dry-run)
 composer types:check        # Run PHPStan (level: max)
 composer test:type-coverage # Verify 100% type coverage with Pest
 vendor/bin/peck             # Run spell-check / typo detection
 vendor/bin/pint --dirty     # Format only modified PHP files
 ```
+
+### Composer Shortcuts (`ao:*`) & Git Hooks
+
+Additional convenience scripts for testing, quality checks, cache clearing, and Composer health:
+
+```bash
+composer ao:care            # Run profanity check, type coverage, Pint, and PHPStan in sequence
+composer ao:check           # Validate composer.json, platform reqs, security audit, and direct outdated packages
+composer ao:health          # Run composer diagnose, full outdated list, and dependency tree
+composer ao:clear           # Clear cache, config, route, and view caches
+
+composer ao:pest            # Run Pest
+composer ao:parallel        # Run Pest in parallel
+composer ao:dirty           # Run Pest only on dirty files
+composer ao:tia             # Run Pest in parallel with Test Impact Analysis
+composer ao:coverage        # Run Pest with coverage
+composer ao:mutate          # Run Pest mutation testing
+composer ao:profanity       # Run Pest profanity check on app/ and tests/
+composer ao:type            # Run Pest type coverage (--min=90, --memory-limit=2G) on app/ and routes/
+
+composer ao:pint            # Run Pint
+composer ao:pint-check      # Run Pint --test
+composer ao:rector          # Run Rector
+composer ao:rector-dry      # Run Rector --dry-run
+composer ao:stan            # Run PHPStan with --memory-limit=2G
+```
+
+Running `composer install` or `composer update` also automatically installs [.githooks/pre-commit](.githooks/pre-commit) into `.git/hooks/pre-commit` (runs `composer ao:pint` and re-stages modified `.php` files).
 
 ### Running Specific Tests
 
@@ -284,9 +313,10 @@ See [docs/release.md](docs/release.md) for full setup, branch guard configuratio
 
 ---
 
-## CI & Push Workflow
+## CI, Commits & Push Workflow
 
-Run `composer push:spartan` to execute `composer ci:check` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
+- Run `composer push:spartan` to execute `composer ci:check` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
+- Follow the commit format defined in [.gitmessage](.gitmessage) (`<type>(<scope>): <short summary>`). See [docs/commits.md](docs/commits.md) for commit guidelines.
 
 ---
 

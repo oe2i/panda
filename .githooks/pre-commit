@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "🚀 Running code formatting cleanup (composer ao:pint)..."
+
+# Run Pint command
+composer ao:pint
+
+# Capture all files that Pint just modified and stage them
+git diff --name-only --diff-filter=M | grep '\.php$' | xargs -r git add
+
+echo "✅ Code styled and staged. Proceeding with commit."
+exit 0
