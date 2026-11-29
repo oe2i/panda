@@ -90,16 +90,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
 - Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
 - Use array shape type definitions in PHPDoc blocks.
-- Always include `declare(strict_types=1);` at the top of PHP files.
-- Declare classes `final` by default unless inheritance is explicitly required.
-- Before finalizing PHP changes, run `composer types:check` (`phpstan analyse`), `composer lint:check` (`pint --parallel --test` and `rector --dry-run`), `composer test:type-coverage` (`pest --type-coverage --min=100`), and `vendor/bin/peck` to verify strictness and type coverage.
-
-=== architecture & spatie conventions ===
-
-# Data & Permissions
-
-- Use `spatie/laravel-data` (`Data` classes) for typed DTOs, request validation, and transformation instead of passing raw associative arrays between controllers, Livewire components, and actions/services.
-- Use `spatie/laravel-permission` (`HasRoles`) with Laravel's native `Gate`, `$user->can()`, and `@can` directives for authorization rather than hardcoding role string checks.
 
 === deployments rules ===
 
@@ -181,12 +171,5 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
 - Rerun a test after each change to it.
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
-
-=== git & changelog rules ===
-
-# Git Commits & Changelog
-
-- Follow the commit format defined in `.gitmessage` and `docs/commits.md`: `<type>(<scope>): <short summary>` with an optional itemized body (`- ...`).
-- Update `CHANGELOG.md` under `[Unreleased]` (using `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) when making notable changes or preparing a commit.
 
 </laravel-boost-guidelines>

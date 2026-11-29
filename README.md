@@ -36,6 +36,22 @@ npm install
 npm run build
 ```
 
+Optionally, initialize Git with the `main` + `spartan` branch workflow:
+
+```bash
+git init -b main
+git add .
+git commit -m "chore | setup: initialize project"
+git switch -c spartan
+composer install
+```
+
+This:
+1. Initializes a new Git repository on the `main` branch
+2. Stages and creates the initial commit on `main`
+3. Creates and switches to the `spartan` development branch (used by `composer push:spartan`)
+4. Re-runs `composer install` so `post-install-cmd` installs `.githooks/pre-commit` into `.git/hooks/`
+
 ### Option 2: Clone / Existing Repository Setup
 
 If you cloned the repository directly (`git clone https://github.com/oe2i/panda.git my-app`), run the built-in Composer setup script:
@@ -48,9 +64,10 @@ This runs:
 1. `composer install`
 2. Copies `.env.example` to `.env` (if missing)
 3. `php artisan key:generate`
-4. `php artisan migrate --force`
-5. `npm install`
-6. `npm run build`
+4. Creates `database/database.sqlite` (if missing)
+5. `php artisan migrate --force`
+6. `npm install`
+7. `npm run build`
 
 ---
 
@@ -92,7 +109,7 @@ npm run build   # Builds production assets (vp build)
 | **`laravel/tinker`** (`^3.0`) | Interactive REPL for debugging and inspecting the application. |
 | **`nunomaduro/essentials`** (`^1.2.0`) | Opinionated Laravel defaults (strict models, immutable dates, auto-eager loading, etc.). |
 | **`laravel/chisel`** (`^0.1.0`) | Laravel CLI/scaffolding utility. |
-| **`laravel/vet`** (`^0.2.1`) | Supply-chain & dependency integrity verification (`vet.json`). |
+| **`laravel/ai`** (`^1.4`) | Official AI SDK for Laravel. |
 
 ### Authentication, Passkeys & Security
 
@@ -152,12 +169,40 @@ Individual quality checks and fixers:
 
 ```bash
 composer lint               # Auto-fix code with Rector and Pint
-composer lint:check         # Check formatting & refactoring without modifying files
+composer lint:check         # Check formatting & refactoring without modifying files (Pint parallel + Rector dry-run)
 composer types:check        # Run PHPStan (level: max)
 composer test:type-coverage # Verify 100% type coverage with Pest
 vendor/bin/peck             # Run spell-check / typo detection
 vendor/bin/pint --dirty     # Format only modified PHP files
 ```
+
+### Composer Shortcuts (`ao:*`) & Git Hooks
+
+Additional convenience scripts for testing, quality checks, cache clearing, and Composer health:
+
+```bash
+composer ao:care            # Run profanity check, type coverage, Pint, and PHPStan in sequence
+composer ao:check           # Validate composer.json, platform reqs, security audit, and direct outdated packages
+composer ao:health          # Run composer diagnose, full outdated list, and dependency tree
+composer ao:clear           # Clear cache, config, route, and view caches
+
+composer ao:pest            # Run Pest
+composer ao:parallel        # Run Pest in parallel
+composer ao:dirty           # Run Pest only on dirty files
+composer ao:tia             # Run Pest in parallel with Test Impact Analysis
+composer ao:coverage        # Run Pest with coverage
+composer ao:mutate          # Run Pest mutation testing
+composer ao:profanity       # Run Pest profanity check on app/ and tests/
+composer ao:type            # Run Pest type coverage (--min=90, --memory-limit=2G) on app/ and routes/
+
+composer ao:pint            # Run Pint
+composer ao:pint-check      # Run Pint --test
+composer ao:rector          # Run Rector
+composer ao:rector-dry      # Run Rector --dry-run
+composer ao:stan            # Run PHPStan with --memory-limit=2G
+```
+
+Running `composer install` or `composer update` also automatically installs [.githooks/pre-commit](.githooks/pre-commit) into `.git/hooks/pre-commit` (runs `composer ao:pint` and re-stages modified `.php` files).
 
 ### Running Specific Tests
 
@@ -177,7 +222,7 @@ npx playwright install chromium
 
 ### Package Initialization & Publishing
 
-Most package configurations and migrations are **already published** in this starter kit (`config/activitylog.php`, `config/backup.php`, `config/csp.php`, `config/data.php`, `config/fortify.php`, `config/permission.php`, `config/query-builder.php`, `config/sanctum.php`, `config/sluggable.php`, plus `boost.json`, `peck.json`, `phpstan.neon`, `pint.json`, `rector.php`, and `vet.json`).
+Most package configurations and migrations are **already published** in this starter kit (`config/activitylog.php`, `config/backup.php`, `config/csp.php`, `config/data.php`, `config/fortify.php`, `config/permission.php`, `config/query-builder.php`, `config/sanctum.php`, `config/sluggable.php`, plus `boost.json`, `peck.json`, `phpstan.neon`, `pint.json`, and `rector.php`).
 
 If you need to publish additional configs/assets or re-initialize a package:
 
@@ -224,11 +269,6 @@ If you need to publish additional configs/assets or re-initialize a package:
   ```bash
   php artisan sail:install
   ./vendor/bin/sail up -d
-  ```
-- **Laravel Vet** (verify dependency integrity against `vet.json`, or trust all currently installed packages):
-  ```bash
-  ./vendor/bin/vet
-  composer vet:trust   # Re-records all packages currently in vendor/ into vet.json (vet --fresh)
   ```
 - **Pest / Peck / Rector** (already initialized; re-init only if resetting):
   ```bash
@@ -284,9 +324,10 @@ See [docs/release.md](docs/release.md) for full setup, branch guard configuratio
 
 ---
 
-## CI & Push Workflow
+## CI, Commits & Push Workflow
 
-Run `composer push:spartan` to execute `composer ci:check` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
+- Run `composer push:spartan` to execute `composer ci:check` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
+- Follow the commit format defined in [.gitmessage](.gitmessage) (`<type> | <scope>: <short summary>`). See [docs/commits.md](docs/commits.md) for commit guidelines.
 
 ---
 
