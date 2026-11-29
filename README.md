@@ -176,33 +176,33 @@ vendor/bin/peck             # Run spell-check / typo detection
 vendor/bin/pint --dirty     # Format only modified PHP files
 ```
 
-### Composer Shortcuts (`ao:*`) & Git Hooks
+### Composer Shortcuts (`oe:*`) & Git Hooks
 
 Additional convenience scripts for testing, quality checks, cache clearing, and Composer health:
 
 ```bash
-composer ao:care            # Run profanity check, type coverage, Pint, and PHPStan in sequence
-composer ao:check           # Validate composer.json, platform reqs, security audit, and direct outdated packages
-composer ao:health          # Run composer diagnose, full outdated list, and dependency tree
-composer ao:clear           # Clear cache, config, route, and view caches
+composer oe:care            # Run profanity check, type coverage, Pint, and PHPStan in sequence
+composer oe:check           # Validate composer.json, platform reqs, security audit, and direct outdated packages
+composer oe:health          # Run composer diagnose, full outdated list, and dependency tree
+composer oe:clear           # Clear cache, config, route, and view caches
 
-composer ao:pest            # Run Pest
-composer ao:parallel        # Run Pest in parallel
-composer ao:dirty           # Run Pest only on dirty files
-composer ao:tia             # Run Pest in parallel with Test Impact Analysis
-composer ao:coverage        # Run Pest with coverage
-composer ao:mutate          # Run Pest mutation testing
-composer ao:profanity       # Run Pest profanity check on app/ and tests/
-composer ao:type            # Run Pest type coverage (--min=90, --memory-limit=2G) on app/ and routes/
+composer oe:pest            # Run Pest
+composer oe:parallel        # Run Pest in parallel
+composer oe:dirty           # Run Pest only on dirty files
+composer oe:tia             # Run Pest in parallel with Test Impact Analysis
+composer oe:coverage        # Run Pest with coverage
+composer oe:mutate          # Run Pest mutation testing
+composer oe:profanity       # Run Pest profanity check on app/ and tests/
+composer oe:type            # Run Pest type coverage (--min=90, --memory-limit=2G) on app/ and routes/
 
-composer ao:pint            # Run Pint
-composer ao:pint-check      # Run Pint --test
-composer ao:rector          # Run Rector
-composer ao:rector-dry      # Run Rector --dry-run
-composer ao:stan            # Run PHPStan with --memory-limit=2G
+composer oe:pint            # Run Pint
+composer oe:pint-check      # Run Pint --test
+composer oe:rector          # Run Rector
+composer oe:rector-dry      # Run Rector --dry-run
+composer oe:stan            # Run PHPStan with --memory-limit=2G
 ```
 
-Running `composer install` or `composer update` also automatically installs [.githooks/pre-commit](.githooks/pre-commit) into `.git/hooks/pre-commit` (runs `composer ao:pint` and re-stages modified `.php` files).
+Running `composer install` or `composer update` also automatically installs [.githooks/pre-commit](.githooks/pre-commit) into `.git/hooks/pre-commit` (runs `composer oe:pint` and re-stages modified `.php` files).
 
 ### Running Specific Tests
 
