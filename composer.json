@@ -129,7 +129,7 @@
             "@test"
         ],
         "push:spartan": [
-            "@ci:check",
+            "@oe:prep",
             "git push origin spartan"
         ],
         "types:check": [
