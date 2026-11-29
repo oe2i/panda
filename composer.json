@@ -201,7 +201,7 @@
         "oe:rector": "rector",
         "oe:rector-dry": "rector process --dry-run",
         "oe:stan": "phpstan analyse --memory-limit=2G",
-        "oe:test": [
+        "oe:prep": [
             "@oe:care",
             "@oe:peck",
             "@test"
