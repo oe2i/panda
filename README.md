@@ -312,7 +312,27 @@ If you need to publish additional configs/assets or re-initialize a package:
 
 ## Release Management
 
-Panda includes an automated semver release script ([`scripts/release.php`](scripts/release.php)) that creates and pushes annotated git tags from `main`:
+Panda supports three ways to cut a semver release from `main`:
+
+### 1. Automatic Release on PR Merge (GitHub Actions)
+
+Include one of the following markers in the PR title or description when merging into `main`:
+
+- `[release:patch]` — bumps the patch version (`v1.0.1` -> `v1.0.2`)
+- `[release:minor]` — bumps the minor version (`v1.0.1` -> `v1.1.0`)
+- `[release:major]` — bumps the major version (`v1.0.1` -> `v2.0.0`)
+
+When the PR is merged, [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically creates and pushes the annotated git tag and publishes a GitHub Release with generated notes. PRs without a marker merge normally without triggering a release.
+
+> **Optional deploy on release:** If you set a `DEPLOY_WEBHOOK_URL` repository secret (e.g. from Forge, Envoyer, Coolify, or Render), the release workflow will also `POST` to that webhook after creating the release. Leave the secret unset to skip it (for example, if your host already auto-deploys on `main`).
+
+### 2. Manual Release via GitHub Actions
+
+Go to **Actions → Release → Run workflow** on `main`, choose `patch`, `minor`, or `major`, and run it to tag `main` and publish a GitHub Release without switching branches locally.
+
+### 3. Local Release via Composer
+
+You can also run the local semver release script ([`scripts/release.php`](scripts/release.php)) from `main`:
 
 ```bash
 composer release -- patch   # v1.0.0 -> v1.0.1 (first release: v1.0.0)

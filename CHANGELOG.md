@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-11-29
+
+### Added
+- GitHub Actions release workflow (`.github/workflows/release.yml`) supporting automatic PR-merge releases via `[release:patch|minor|major]` markers, manual `workflow_dispatch` releases, and an optional `DEPLOY_WEBHOOK_URL` deploy trigger.
+
 ## [1.0.1] - 2026-11-29
 
 ### Added
