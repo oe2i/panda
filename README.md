@@ -1,6 +1,39 @@
-# Panda
+<div align="center">
+
+<h1>🐼 PANDA</h1>
+<p><strong>Opinionated Laravel 13 Starter Kit by <a href="https://oe2i.com">oe2i</a></strong></p>
+
+[![CI](https://github.com/oe2i/panda/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/ci.yml)
+[![Tests](https://github.com/oe2i/panda/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/tests.yml)
+[![Latest Release](https://img.shields.io/github/v/release/oe2i/panda?style=flat-square)](https://github.com/oe2i/panda/releases)
+[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/panda?style=flat-square)](https://packagist.org/packages/oe2i/panda)
+[![License](https://img.shields.io/github/license/oe2i/panda?style=flat-square)](LICENSE)
+
+[![PHP](https://img.shields.io/badge/PHP-8.5%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
+[![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
+[![Author](https://img.shields.io/badge/Author-Anthony%20Osawere-blue?style=flat-square)](https://www.osawere.com)
+[![Built by oe2i](https://img.shields.io/badge/Built%20by-oe2i-black?style=flat-square)](https://oe2i.com)
+
+</div>
 
 **Panda** is an opinionated Laravel starter kit by **oe2i**, pre-configured with Laravel 13, PHP 8.5, Livewire 4, Flux UI, Tailwind CSS v4, strict static analysis, automated refactoring, and a comprehensive Spatie & Pest ecosystem.
+
+<details>
+<summary>Table of Contents</summary>
+
+- [Requirements](#requirements)
+- [Quick Setup (via Composer)](#quick-setup-via-composer)
+- [Initialization](#initialization)
+- [Development](#development)
+- [Included Packages & What They Do](#included-packages--what-they-do)
+- [Secondary & Maintenance Commands](#secondary--maintenance-commands)
+- [Release Management](#release-management)
+- [CI, Commits & Push Workflow](#ci-commits--push-workflow)
+- [Changelog](#changelog)
+
+</details>
 
 ---
 
@@ -96,6 +129,9 @@ npm run build   # Builds production assets (vp build)
 
 ## Included Packages & What They Do
 
+<details>
+<summary>View all included packages and their roles</summary>
+
 ### Core Framework, UI & Routing
 
 | Package | Purpose |
@@ -151,6 +187,8 @@ npm run build   # Builds production assets (vp build)
 | **`laravel/sail`** (`^1.53`) | Docker-based local development environment. |
 | **`roave/security-advisories`** | Prevents installing dependencies with known security vulnerabilities. |
 
+</details>
+
 ---
 
 ## Secondary & Maintenance Commands
@@ -180,29 +218,28 @@ vendor/bin/pint --dirty     # Format only modified PHP files
 
 Additional convenience scripts for testing, quality checks, cache clearing, and Composer health:
 
-```bash
-composer oe:care            # Run profanity check, type coverage, Pint, and PHPStan in sequence
-composer oe:check           # Validate composer.json, platform reqs, security audit, and direct outdated packages
-composer oe:health          # Run composer diagnose, full outdated list, and dependency tree
-composer oe:clear           # Clear cache, config, route, and view caches
+| Command | Description |
+| --- | --- |
+| `composer oe:care` | Run profanity check, type coverage, Pint, and PHPStan in sequence |
+| `composer oe:check` | Validate `composer.json`, platform reqs, security audit, and direct outdated packages |
+| `composer oe:health` | Run `composer diagnose`, full outdated list, and dependency tree |
+| `composer oe:clear` | Clear cache, config, route, and view caches |
+| `composer oe:pest` | Run Pest |
+| `composer oe:parallel` | Run Pest in parallel |
+| `composer oe:dirty` | Run Pest only on dirty files |
+| `composer oe:tia` | Run Pest in parallel with Test Impact Analysis |
+| `composer oe:coverage` | Run Pest with coverage |
+| `composer oe:mutate` | Run Pest mutation testing |
+| `composer oe:profanity` | Run Pest profanity check on `app/` and `tests/` |
+| `composer oe:type` | Run Pest type coverage (`--min=90`, `--memory-limit=2G`) on `app/` and `routes/` |
+| `composer oe:pint` | Run Pint |
+| `composer oe:pint-check` | Run `pint --test` |
+| `composer oe:rector` | Run Rector |
+| `composer oe:rector-dry` | Run `rector --dry-run` |
+| `composer oe:stan` | Run PHPStan with `--memory-limit=2G` |
 
-composer oe:pest            # Run Pest
-composer oe:parallel        # Run Pest in parallel
-composer oe:dirty           # Run Pest only on dirty files
-composer oe:tia             # Run Pest in parallel with Test Impact Analysis
-composer oe:coverage        # Run Pest with coverage
-composer oe:mutate          # Run Pest mutation testing
-composer oe:profanity       # Run Pest profanity check on app/ and tests/
-composer oe:type            # Run Pest type coverage (--min=90, --memory-limit=2G) on app/ and routes/
-
-composer oe:pint            # Run Pint
-composer oe:pint-check      # Run Pint --test
-composer oe:rector          # Run Rector
-composer oe:rector-dry      # Run Rector --dry-run
-composer oe:stan            # Run PHPStan with --memory-limit=2G
-```
-
-Running `composer install` or `composer update` also automatically installs [.githooks/pre-commit](.githooks/pre-commit) into `.git/hooks/pre-commit` (runs `composer oe:pint` and re-stages modified `.php` files).
+> [!NOTE]
+> Running `composer install` or `composer update` also automatically installs [.githooks/pre-commit](.githooks/pre-commit) into `.git/hooks/pre-commit` (runs `composer oe:pint` and re-stages modified `.php` files).
 
 ### Running Specific Tests
 
