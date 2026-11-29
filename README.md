@@ -398,6 +398,6 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 | | **Oe2i™** | **Anthony Osawere \| AO™** |
 | :--- | :--- | :--- |
 | 🏷️ **Role** | Organization | Software Engineer |
-| 🌐 **Website** | [oe2i.com](https://oe2i.com) | [osawere.com](https://osawere.com) |
+| 🌐 **URL** | [oe2i.com](https://oe2i.com) | [osawere.com](https://osawere.com) |
 | ✉️ **Email** | `hi@oe2i.com` | `anthony@osawere.com` |
 | 🔗 **Socials** | `@oe2ihq` · [![LinkedIn](https://img.shields.io/badge/-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/oe2i) | [![dev-null.sh](https://img.shields.io/badge/dev--null.sh-000000?style=flat-square&logo=terminal&logoColor=white)](https://dev-null.sh/@osawereao) [![LinkedIn](https://img.shields.io/badge/-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/osawereao) |
