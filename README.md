@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>🐼 PANDA</h1>
-<p><strong>Opinionated Laravel 13 Starter Kit by <a href="https://oe2i.com">oe2i</a></strong></p>
+<p><strong>Opinionated Laravel 13 Starter Kit</strong> <a href="https://oe2i.com"><img src="https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square" alt="© 2026 Oe2i™" valign="middle" /></a></p>
 
 [![CI](https://github.com/oe2i/panda/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/ci.yml)
 [![Tests](https://github.com/oe2i/panda/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/tests.yml)
@@ -14,11 +14,10 @@
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
 [![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
 [![Creator](https://img.shields.io/badge/Creator-Anthony%20Osawere%20%7C%20AO%E2%84%A2-blue?style=flat-square)](https://osawere.com)
-[![Copyright](https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square)](https://oe2i.com)
 
 </div>
 
-**Panda** is an opinionated Laravel starter kit by **oe2i**, pre-configured with Laravel 13, PHP 8.5, Livewire 4, Flux UI, Tailwind CSS v4, strict static analysis, automated refactoring, and a comprehensive Spatie & Pest ecosystem.
+**Panda** is an opinionated Laravel starter kit by **Oe2i**, pre-configured with Laravel 13, PHP 8.5, Livewire 4, Flux UI, Tailwind CSS v4, strict static analysis, automated refactoring, and a comprehensive Spatie & Pest ecosystem.
 
 <details>
 <summary>Table of Contents</summary>
