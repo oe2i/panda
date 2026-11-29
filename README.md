@@ -403,8 +403,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ## Support
 
-- 🐛 [GitHub Issues](https://github.com/oe2i/panda/issues)
-- ✉️ `hi@oe2i.com`
+- 🐛 [Issues](https://github.com/oe2i/panda/issues)
 
 ---
 
