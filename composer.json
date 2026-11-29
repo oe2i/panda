@@ -201,6 +201,10 @@
         "oe:rector": "rector",
         "oe:rector-dry": "rector process --dry-run",
         "oe:stan": "phpstan analyse --memory-limit=2G",
+        "oe:test": [
+            "@oe:peck",
+            "@test"
+        ],
         "oe:type": "pest --type-coverage --memory-limit=2G --min=100 --coverage-filter=app --coverage-filter=routes",
         "oe:care": [
             "@php -r \"print(PHP_EOL.'▶ Running profanity check…'.PHP_EOL);\"",
