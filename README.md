@@ -311,7 +311,7 @@ See [docs/release.md](docs/release.md) for full setup, branch guard configuratio
 ## CI, Commits & Push Workflow
 
 - Run `composer push:spartan` to execute `composer ci:check` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
-- Follow the commit format defined in [.gitmessage](.gitmessage) (`<type>(<scope>): <short summary>`). See [docs/commits.md](docs/commits.md) for commit guidelines.
+- Follow the commit format defined in [.gitmessage](.gitmessage) (`<type> | <scope>: <short summary>`). See [docs/commits.md](docs/commits.md) for commit guidelines.
 
 ---
 

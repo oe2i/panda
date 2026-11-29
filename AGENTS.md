@@ -186,7 +186,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 # Git Commits & Changelog
 
-- Follow the commit format defined in `.gitmessage` and `docs/commits.md`: `<type>(<scope>): <short summary>` with an optional itemized body (`- ...`).
+- Follow the commit format defined in `.gitmessage` and `docs/commits.md`: `<type> | <scope>: <short summary>` with an optional itemized body (`- ...`).
 - Update `CHANGELOG.md` under `[Unreleased]` (using `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) when making notable changes or preparing a commit.
 
 </laravel-boost-guidelines>

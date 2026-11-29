@@ -5,14 +5,14 @@ Panda uses a structured commit format to keep git history readable and easy to m
 ## Format
 
 ```text
-<type>(<scope>): <short summary>
+<type> | <scope>: <short summary>
 
 - Optional detail or itemized change 1
 - Optional detail or itemized change 2
 ```
 
 - **`<type>`**: Required. One of the types listed below.
-- **`(<scope>)`**: Optional. The area affected (e.g., `auth`, `release`, `composer`, `ui`, `readme`).
+- **`| <scope>`**: Optional. The area affected (e.g., `auth`, `release`, `composer`, `ui`, `readme`).
 - **`<short summary>`**: Required. Concise imperative summary in lowercase.
 - **Body**: Optional blank line followed by itemized bullet points (`- ...`) or a short explanation.
 
