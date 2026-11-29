@@ -395,13 +395,14 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ## Support
 
-### Oe2i™
-- 🏷️ **Role:** Organization
+**Oe2i™**
 - 🌐 **URL:** [oe2i.com](https://oe2i.com)
 - ✉️ **Email:** `hi@oe2i.com`
 - 🔗 **Socials:** <a href="https://dev-null.sh/@oe2ihq" title="dev-null.sh"><img src="https://dev-null.sh/favicon.svg" height="20" alt="dev-null.sh" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/oe2i" title="LinkedIn"><img src="https://img.icons8.com/ios-filled/50/6B7280/linkedin.png" height="20" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://github.com/oe2i" title="GitHub"><img src="https://cdn.simpleicons.org/github/6B7280" height="20" alt="GitHub" /></a>&nbsp;&nbsp;<a href="https://x.com/oe2ihq" title="X"><img src="https://cdn.simpleicons.org/x/6B7280" height="20" alt="X" /></a>&nbsp;&nbsp;<a href="https://www.instagram.com/oe2ihq" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/6B7280" height="20" alt="Instagram" /></a>&nbsp;&nbsp;<a href="https://www.facebook.com/oe2ihq" title="Facebook"><img src="https://cdn.simpleicons.org/facebook/6B7280" height="20" alt="Facebook" /></a>&nbsp;&nbsp;<a href="https://www.tiktok.com/@oe2ihq" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/6B7280" height="20" alt="TikTok" /></a>&nbsp;&nbsp;<a href="https://www.youtube.com/@oe2ihq" title="YouTube"><img src="https://cdn.simpleicons.org/youtube/6B7280" height="20" alt="YouTube" /></a>
 
-### Anthony Osawere | AO™
+## Maintainer
+
+**Anthony Osawere | AO™**
 - 🏷️ **Role:** Software Engineer
 - 🌐 **URL:** [osawere.com](https://osawere.com)
 - ✉️ **Email:** `anthony@osawere.com`
