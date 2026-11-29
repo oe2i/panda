@@ -395,8 +395,8 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ## Support
 
-| **Oe2i™** | **Anthony Osawere \| AO™** — Software Engineer |
-| :--- | :--- |
-| Website: [oe2i.com](https://oe2i.com) | Website: [osawere.com](https://osawere.com) |
-| Email: `hi@oe2i.com` | Email: `anthony@osawere.com` |
-| Social: `@oe2ihq` | Social: [@osawereao](https://dev-null.sh/@osawereao) |
+| | **Oe2i™** | **Anthony Osawere \| AO™** — Software Engineer |
+| :--- | :--- | :--- |
+| 🌐 **Website** | [oe2i.com](https://oe2i.com) | [osawere.com](https://osawere.com) |
+| ✉️ **Email** | `hi@oe2i.com` | `anthony@osawere.com` |
+| 🔗 **Socials** | `@oe2ihq` · [LinkedIn](https://www.linkedin.com/company/oe2i) | [dev-null.sh](https://dev-null.sh/@osawereao) · [LinkedIn](https://www.linkedin.com/in/osawereao) |
