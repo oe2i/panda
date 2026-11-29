@@ -35,8 +35,5 @@ jobs:
       - name: Setup Application
         run: composer setup
 
-      - name: Install Aspell for Peck
-        run: sudo apt-get update && sudo apt-get install -y aspell aspell-en
-
       - name: Run CI Checks
         run: composer ci:check
