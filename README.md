@@ -105,7 +105,13 @@ This runs:
 
 ## Initialization
 
-After setting up a new project, see [docs/initialization.md](docs/initialization.md) for post-setup initialization steps (publishing Laravel stubs, mail views, and notification templates).
+After setting up a new project, customize your application name and URL in `.env`:
+
+```bash
+php artisan panda:init
+```
+
+See [docs/initialization.md](docs/initialization.md) for additional post-setup initialization steps (publishing Laravel stubs, mail views, and notification templates).
 
 ---
 
@@ -117,11 +123,14 @@ Start the development environment (server, queue/logs, and Vite+ dev server):
 composer dev
 ```
 
-Or run the frontend dev server / production build individually:
+Or run the frontend dev server, production build, linting, formatting, and browser tests individually:
 
 ```bash
-npm run dev     # Starts Vite+ dev server (vp dev)
-npm run build   # Builds production assets (vp build)
+npm run dev           # Starts Vite+ dev server (vp dev)
+npm run build         # Builds production assets (vp build)
+npm run lint          # Lints frontend assets (vp lint)
+npm run format        # Formats frontend assets (vp fmt)
+npm run test:browser  # Runs Pest browser tests
 ```
 
 ---

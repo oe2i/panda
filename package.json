@@ -4,7 +4,10 @@
     "type": "module",
     "scripts": {
         "build": "vp build",
-        "dev": "vp dev"
+        "dev": "vp dev",
+        "lint": "vp lint",
+        "format": "vp fmt",
+        "test:browser": "php artisan test --filter=Browser"
     },
     "dependencies": {
         "@laravel/passkeys": "^0.2.0",
