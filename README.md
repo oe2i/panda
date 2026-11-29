@@ -36,6 +36,22 @@ npm install
 npm run build
 ```
 
+Optionally, initialize Git with the `main` + `spartan` branch workflow:
+
+```bash
+git init -b main
+git add .
+git commit -m "chore | setup: initialize project"
+git switch -c spartan
+composer install
+```
+
+This:
+1. Initializes a new Git repository on the `main` branch
+2. Stages and creates the initial commit on `main`
+3. Creates and switches to the `spartan` development branch (used by `composer push:spartan`)
+4. Re-runs `composer install` so `post-install-cmd` installs `.githooks/pre-commit` into `.git/hooks/`
+
 ### Option 2: Clone / Existing Repository Setup
 
 If you cloned the repository directly (`git clone https://github.com/oe2i/panda.git my-app`), run the built-in Composer setup script:

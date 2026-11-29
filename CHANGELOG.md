@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Pinned `laravel/ai` to `^1.4` and added `--memory-limit=2G` to `composer types:check`.
 - Updated `.env.example` defaults and scoped GitHub Actions CI to releases and pull requests targeting `main`.
+- Refined `composer.json` scripts (`view:clear`, `boost:update --no-interaction`, `@ao:coverage` in `ao:care`), pinned `phpstan/phpstan: ^2.2` and `pestphp/pest-plugin-phpstan: ^5.2`, and documented optional `main` + `spartan` Git initialization in `README.md`.
 
 ### Deprecated
 
