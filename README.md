@@ -393,15 +393,11 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ---
 
-## Author
+## Credits & Contact
 
-- **Anthony Osawere** — Software Engineer
-  - Website: [osawere.com](https://osawere.com)
-  - Email: `anthony@osawere.com`
-  - Social: [@osawereao](https://dev-null.sh/@osawereao)
-
-## Organization
-- **Oe2i™**
-  - Website: [oe2i.com](https://oe2i.com)
-  - Email: `hi@oe2i.com`
-  - Social: `@oe2ihq`
+| Creator | Organization |
+| :--- | :--- |
+| **Anthony Osawere \| AO™** — Software Engineer | **Oe2i™** |
+| Website: [osawere.com](https://osawere.com) | Website: [oe2i.com](https://oe2i.com) |
+| Email: `anthony@osawere.com` | Email: `hi@oe2i.com` |
+| Social: [@osawereao](https://dev-null.sh/@osawereao) | Social: `@oe2ihq` |
