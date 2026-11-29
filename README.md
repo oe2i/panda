@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>🐼 PANDA</h1>
-<p><strong>Opinionated Laravel 13 Starter Kit by <a href="https://oe2i.com">oe2i</a></strong></p>
+<p><strong>Opinionated Laravel 13 Starter Kit</strong> <a href="https://oe2i.com"><img src="https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square" alt="© 2026 Oe2i™" valign="middle" /></a></p>
 
 [![CI](https://github.com/oe2i/panda/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/ci.yml)
 [![Tests](https://github.com/oe2i/panda/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/tests.yml)
@@ -14,11 +14,10 @@
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
 [![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
 [![Creator](https://img.shields.io/badge/Creator-Anthony%20Osawere%20%7C%20AO%E2%84%A2-blue?style=flat-square)](https://osawere.com)
-[![Copyright](https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square)](https://oe2i.com)
 
 </div>
 
-**Panda** is an opinionated Laravel starter kit by **oe2i**, pre-configured with Laravel 13, PHP 8.5, Livewire 4, Flux UI, Tailwind CSS v4, strict static analysis, automated refactoring, and a comprehensive Spatie & Pest ecosystem.
+**Panda** is an opinionated Laravel starter kit by **Oe2i**, pre-configured with Laravel 13, PHP 8.5, Livewire 4, Flux UI, Tailwind CSS v4, strict static analysis, automated refactoring, and a comprehensive Spatie & Pest ecosystem.
 
 <details>
 <summary>Table of Contents</summary>
@@ -394,15 +393,17 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ---
 
-## Author
+## Maintainer
 
-- **Anthony Osawere** — Software Engineer
-  - Website: [osawere.com](https://osawere.com)
-  - Email: `anthony@osawere.com`
-  - Social: [@osawereao](https://dev-null.sh/@osawereao)
+- **Anthony Osawere, AO™**
+  <br/>🌐 [osawere.com](https://osawere.com)
+  <br/>✉️ `anthony@osawere.com`
+  <br/><a href="https://dev-null.sh/@osawereao" title="dev-null.sh" aria-label="dev-null.sh"><img src=".github/assets/dev-null.svg" height="20" alt="dev-null.sh" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/osawereao" title="LinkedIn" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/50/6B7280/linkedin.png" height="20" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://x.com/osawereao" title="X" aria-label="X"><img src="https://cdn.simpleicons.org/x/6B7280" height="20" alt="X" /></a>&nbsp;&nbsp;<a href="https://www.instagram.com/osawereao" title="Instagram" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/6B7280" height="20" alt="Instagram" /></a>&nbsp;&nbsp;<a href="https://www.tiktok.com/@osawereao" title="TikTok" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/6B7280" height="20" alt="TikTok" /></a>&nbsp;&nbsp;<a href="https://www.youtube.com/@osawereao" title="YouTube" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/6B7280" height="20" alt="YouTube" /></a>
 
-## Organization
-- **Oe2i™**
-  - Website: [oe2i.com](https://oe2i.com)
-  - Email: `hi@oe2i.com`
-  - Social: `@oe2ihq`
+## Support
+
+- 🐛 [Issues](https://github.com/oe2i/panda/issues)
+
+---
+
+Copyright © 2026 [Oe2i™](https://oe2i.com).
