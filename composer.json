@@ -167,51 +167,51 @@
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ],
-        "ao:check": [
+        "oe:check": [
             "composer --version --ansi",
             "composer validate --strict --ansi",
             "composer check-platform-reqs --ansi",
             "composer audit --ansi",
             "composer outdated --direct --ansi"
         ],
-        "ao:health": [
+        "oe:health": [
             "composer diagnose --ansi",
             "composer outdated --ansi",
             "composer show --tree --ansi"
         ],
-        "ao:clear": [
+        "oe:clear": [
             "@php artisan cache:clear --ansi",
             "@php artisan config:clear --ansi",
             "@php artisan route:clear --ansi",
             "@php artisan view:clear --ansi"
         ],
-        "ao:coverage": [
+        "oe:coverage": [
             "@putenv XDEBUG_MODE=coverage",
             "pest --coverage"
         ],
-        "ao:parallel": "pest --parallel",
-        "ao:pest": "pest",
-        "ao:tia": "pest --parallel --tia",
-        "ao:dirty": "pest --dirty",
-        "ao:mutate": "pest --mutate",
-        "ao:pint": "pint --parallel",
-        "ao:pint-check": "pint --test",
-        "ao:profanity": "pest --profanity app tests",
-        "ao:rector": "rector",
-        "ao:rector-dry": "rector process --dry-run",
-        "ao:stan": "phpstan analyse --memory-limit=2G",
-        "ao:type": "pest --type-coverage --memory-limit=2G --min=90 --coverage-filter=app --coverage-filter=routes",
-        "ao:care": [
+        "oe:parallel": "pest --parallel",
+        "oe:pest": "pest",
+        "oe:tia": "pest --parallel --tia",
+        "oe:dirty": "pest --dirty",
+        "oe:mutate": "pest --mutate",
+        "oe:pint": "pint --parallel",
+        "oe:pint-check": "pint --test",
+        "oe:profanity": "pest --profanity app tests",
+        "oe:rector": "rector",
+        "oe:rector-dry": "rector process --dry-run",
+        "oe:stan": "phpstan analyse --memory-limit=2G",
+        "oe:type": "pest --type-coverage --memory-limit=2G --min=90 --coverage-filter=app --coverage-filter=routes",
+        "oe:care": [
             "@php -r \"print(PHP_EOL.'▶ Running profanity check…'.PHP_EOL);\"",
-            "@ao:profanity",
+            "@oe:profanity",
             "@php -r \"print(PHP_EOL.'▶ Running type coverage...'.PHP_EOL);\"",
-            "@ao:type",
+            "@oe:type",
             "@php -r \"print(PHP_EOL.'▶ Running tests and coverage…'.PHP_EOL);\"",
-            "@ao:coverage",
+            "@oe:coverage",
             "@php -r \"print(PHP_EOL.'▶ Running pint…'.PHP_EOL);\"",
-            "@ao:pint",
+            "@oe:pint",
             "@php -r \"print(PHP_EOL.'▶ Running phpstan…'.PHP_EOL);\"",
-            "@ao:stan"
+            "@oe:stan"
         ]
     },
     "extra": {

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Renamed `ao:*` Composer scripts and documentation references to `oe:*`.
+- Pinned `actions/checkout` (`v7.0.1`) and `actions/setup-node` (`v7.1.0`) to commit SHAs in `.github/workflows/ci.yml`.
+
 ## [1.0.2] - 2026-11-29
 
 ### Added
