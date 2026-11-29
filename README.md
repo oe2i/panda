@@ -393,9 +393,9 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ---
 
-## Contact
+## Support
 
-<table>
+<table width="100%">
   <tr>
     <td valign="top" width="50%">
       <strong>Oe2i™</strong>
