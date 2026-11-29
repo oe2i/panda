@@ -13,8 +13,8 @@
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
 [![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
-[![Author](https://img.shields.io/badge/Author-Anthony%20Osawere-blue?style=flat-square)](https://www.osawere.com)
-[![Built by oe2i](https://img.shields.io/badge/Built%20by-oe2i-black?style=flat-square)](https://oe2i.com)
+[![Maintainer](https://img.shields.io/badge/Maintainer-Anthony%20Osawere-blue?style=flat-square)](https://www.osawere.com)
+[![Copyright](https://img.shields.io/badge/%C2%A9%202026-oe2i-black?style=flat-square)](https://oe2i.com)
 
 </div>
 
