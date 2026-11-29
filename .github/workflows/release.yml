@@ -104,3 +104,9 @@ jobs:
           git push origin "$NEW_TAG"
 
           gh release create "$NEW_TAG" --generate-notes
+
+      - name: Trigger deploy webhook
+        if: steps.bump.outputs.type != '' && env.DEPLOY_WEBHOOK_URL != ''
+        env:
+          DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
+        run: curl -fsS -X POST "$DEPLOY_WEBHOOK_URL"

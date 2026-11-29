@@ -324,6 +324,8 @@ Include one of the following markers in the PR title or description when merging
 
 When the PR is merged, [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically creates and pushes the annotated git tag and publishes a GitHub Release with generated notes. PRs without a marker merge normally without triggering a release.
 
+> **Optional deploy on release:** If you set a `DEPLOY_WEBHOOK_URL` repository secret (e.g. from Forge, Envoyer, Coolify, or Render), the release workflow will also `POST` to that webhook after creating the release. Leave the secret unset to skip it (for example, if your host already auto-deploys on `main`).
+
 ### 2. Manual Release via GitHub Actions
 
 Go to **Actions → Release → Run workflow** on `main`, choose `patch`, `minor`, or `major`, and run it to tag `main` and publish a GitHub Release without switching branches locally.
