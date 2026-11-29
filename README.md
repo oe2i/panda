@@ -407,4 +407,4 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ---
 
-© 2026 [Oe2i™](https://oe2i.com). Released under the [MIT License](LICENSE).
+Copyright © 2026 [Oe2i™](https://oe2i.com).
