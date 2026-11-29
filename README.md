@@ -404,6 +404,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 ## Support
 
 **Oe2i™**
+- 🐛 [GitHub Issues](https://github.com/oe2i/panda/issues)
 - 🌐 [oe2i.com](https://oe2i.com)
 - ✉️ `hi@oe2i.com`
 - 🔗 <a href="https://dev-null.sh/@oe2ihq" title="dev-null.sh" aria-label="dev-null.sh"><img src="https://dev-null.sh/favicon.svg" height="20" alt="dev-null.sh" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/company/oe2i" title="LinkedIn" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/50/6B7280/linkedin.png" height="20" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://x.com/oe2ihq" title="X" aria-label="X"><img src="https://cdn.simpleicons.org/x/6B7280" height="20" alt="X" /></a>&nbsp;&nbsp;<a href="https://www.instagram.com/oe2ihq" title="Instagram" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/6B7280" height="20" alt="Instagram" /></a>&nbsp;&nbsp;<a href="https://www.tiktok.com/@oe2ihq" title="TikTok" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/6B7280" height="20" alt="TikTok" /></a>&nbsp;&nbsp;<a href="https://www.youtube.com/@oe2ihq" title="YouTube" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/6B7280" height="20" alt="YouTube" /></a>
