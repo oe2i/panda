@@ -395,11 +395,23 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `A
 
 ## Contact
 
-- **Anthony Osawere | AO™** — Software Engineer
-  - Website: [osawere.com](https://osawere.com)
-  - Email: `anthony@osawere.com`
-  - Social: [@osawereao](https://dev-null.sh/@osawereao)
-- **Oe2i™**
-  - Website: [oe2i.com](https://oe2i.com)
-  - Email: `hi@oe2i.com`
-  - Social: `@oe2ihq`
+<table>
+  <tr>
+    <td valign="top" width="50%">
+      <strong>Oe2i™</strong>
+      <ul>
+        <li>Website: <a href="https://oe2i.com">oe2i.com</a></li>
+        <li>Email: <code>hi@oe2i.com</code></li>
+        <li>Social: <code>@oe2ihq</code></li>
+      </ul>
+    </td>
+    <td valign="top" width="50%">
+      <strong>Anthony Osawere | AO™</strong> — Software Engineer
+      <ul>
+        <li>Website: <a href="https://osawere.com">osawere.com</a></li>
+        <li>Email: <code>anthony@osawere.com</code></li>
+        <li>Social: <a href="https://dev-null.sh/@osawereao">@osawereao</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
