@@ -228,7 +228,9 @@ Additional convenience scripts for testing, quality checks, cache clearing, and 
 
 | Command | Description |
 | --- | --- |
+| `composer oe:prep` | Run `oe:care`, `oe:peck`, and `composer test` (full pre-push local check) |
 | `composer oe:care` | Run profanity check, type coverage, Pint, and PHPStan in sequence |
+| `composer oe:peck` | Run Peck spell/typo checker |
 | `composer oe:check` | Validate `composer.json`, platform reqs, security audit, and direct outdated packages |
 | `composer oe:health` | Run `composer diagnose`, full outdated list, and dependency tree |
 | `composer oe:clear` | Clear cache, config, route, and view caches |
