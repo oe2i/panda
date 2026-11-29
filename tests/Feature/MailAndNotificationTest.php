@@ -34,9 +34,7 @@ it('sends an email using the configured env mail address', function (): void {
 
     Mail::to($recipient)->send($mailable);
 
-    Mail::assertSent($mailable::class, function (Mailable $mail) use ($recipient): bool {
-        return $mail->hasTo($recipient);
-    });
+    Mail::assertSent($mailable::class, fn (Mailable $mail): bool => $mail->hasTo($recipient));
 });
 
 it('sends a notification to a user with the configured env mail address', function (): void {

@@ -93,7 +93,7 @@ npm run build   # Builds production assets (vp build)
 | **`laravel/tinker`** (`^3.0`) | Interactive REPL for debugging and inspecting the application. |
 | **`nunomaduro/essentials`** (`^1.2.0`) | Opinionated Laravel defaults (strict models, immutable dates, auto-eager loading, etc.). |
 | **`laravel/chisel`** (`^0.1.0`) | Laravel CLI/scaffolding utility. |
-| **`laravel/vet`** (`^0.2.1`) | Supply-chain & dependency integrity verification (`vet.json`). |
+| **`laravel/ai`** (`^1.4`) | Official AI SDK for Laravel. |
 
 ### Authentication, Passkeys & Security
 
@@ -206,7 +206,7 @@ npx playwright install chromium
 
 ### Package Initialization & Publishing
 
-Most package configurations and migrations are **already published** in this starter kit (`config/activitylog.php`, `config/backup.php`, `config/csp.php`, `config/data.php`, `config/fortify.php`, `config/permission.php`, `config/query-builder.php`, `config/sanctum.php`, `config/sluggable.php`, plus `boost.json`, `peck.json`, `phpstan.neon`, `pint.json`, `rector.php`, and `vet.json`).
+Most package configurations and migrations are **already published** in this starter kit (`config/activitylog.php`, `config/backup.php`, `config/csp.php`, `config/data.php`, `config/fortify.php`, `config/permission.php`, `config/query-builder.php`, `config/sanctum.php`, `config/sluggable.php`, plus `boost.json`, `peck.json`, `phpstan.neon`, `pint.json`, and `rector.php`).
 
 If you need to publish additional configs/assets or re-initialize a package:
 
@@ -253,11 +253,6 @@ If you need to publish additional configs/assets or re-initialize a package:
   ```bash
   php artisan sail:install
   ./vendor/bin/sail up -d
-  ```
-- **Laravel Vet** (verify dependency integrity against `vet.json`, or trust all currently installed packages):
-  ```bash
-  ./vendor/bin/vet
-  composer vet:trust   # Re-records all packages currently in vendor/ into vet.json (vet --fresh)
   ```
 - **Pest / Peck / Rector** (already initialized; re-init only if resetting):
   ```bash

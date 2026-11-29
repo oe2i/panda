@@ -27,7 +27,7 @@ Panda uses a structured commit format to keep git history readable and easy to m
 | `refactor` | Code restructuring without changing behavior |
 | `perf` | Performance improvements |
 | `chore` | Build tasks, dependencies, configs, tooling, or housekeeping |
-| `routine` | Recurring maintenance (e.g., `vet:trust`, dependency bumps) |
+| `routine` | Recurring maintenance (e.g., dependency bumps, lockfile refreshes) |
 | `release` | Version bumps, changelogs, or release tagging |
 | `ci` | CI/CD workflows and pipeline changes |
 | `build` | Build system, Vite, Docker, or asset bundling changes |

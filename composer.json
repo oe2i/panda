@@ -34,7 +34,7 @@
     },
     "require": {
         "php": "^8.5",
-        "laravel/ai": "*",
+        "laravel/ai": "^1.4",
         "laravel/chisel": "^0.1.0",
         "laravel/folio": "^1.3",
         "laravel/fortify": "^1.37.2",
@@ -42,7 +42,6 @@
         "laravel/prompts": "^0.3.27",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
-        "laravel/vet": "^0.2.1",
         "livewire/blaze": "^1.0",
         "livewire/flux": "^2.13.1",
         "livewire/livewire": "^4.1",
@@ -132,11 +131,7 @@
             "git push origin spartan"
         ],
         "types:check": [
-            "phpstan analyse"
-        ],
-        "vet:trust": [
-            "composer install --no-plugins",
-            "vet --fresh"
+            "phpstan analyse --memory-limit=2G"
         ],
         "release": "@php scripts/release.php",
         "test": [
@@ -151,15 +146,11 @@
             "@php artisan package:discover --ansi"
         ],
         "post-install-cmd": [
-            "@php -r \"is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true);\"",
-            "@php -r \"copy('.githooks/pre-commit', '.git/hooks/pre-commit');\"",
-            "@php -r \"chmod('.git/hooks/pre-commit', 0755);\""
+            "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@php -r \"is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true);\"",
-            "@php -r \"copy('.githooks/pre-commit', '.git/hooks/pre-commit');\"",
-            "@php -r \"chmod('.git/hooks/pre-commit', 0755);\""
+            "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
@@ -211,7 +202,7 @@
             "@ao:profanity",
             "@php -r \"print(PHP_EOL.'▶ Running type coverage...'.PHP_EOL);\"",
             "@ao:type",
-            "@php -r \"print(PHP_EOL.'▶ Running tests and coverage…'.PHP_EOL);\"",
+            "@php -r \"print(PHP_EOL.'▶ Running pint…'.PHP_EOL);\"",
             "@ao:pint",
             "@php -r \"print(PHP_EOL.'▶ Running phpstan…'.PHP_EOL);\"",
             "@ao:stan"
@@ -230,7 +221,6 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "laravel/vet": true,
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
         }
