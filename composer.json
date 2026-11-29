@@ -202,9 +202,8 @@
         "oe:rector-dry": "rector process --dry-run",
         "oe:stan": "phpstan analyse --memory-limit=2G",
         "oe:test": [
+            "@oe:care",
             "@oe:peck",
-            "@oe:profanity",
-            "@test:type-coverage",
             "@test"
         ],
         "oe:type": "pest --type-coverage --memory-limit=2G --min=100 --coverage-filter=app --coverage-filter=routes",
