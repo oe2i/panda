@@ -4,29 +4,19 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
 use function Laravel\Prompts\text;
 
+#[Description('Customize starter-kit branding in .env')]
+#[Signature('panda:init
+        {--name= : The application name}
+        {--url= : The application URL}')]
 final class InitPandaCommand extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'panda:init
-        {--name= : The application name}
-        {--url= : The application URL}';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Customize starter-kit branding in .env';
-
     /**
      * Execute the console command.
      */
