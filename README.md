@@ -81,7 +81,7 @@ composer install
 This:
 1. Initializes a new Git repository on the `main` branch
 2. Stages and creates the initial commit on `main`
-3. Creates and switches to the `spartan` development branch (used by `composer push:spartan`)
+3. Creates and switches to the `spartan` development branch (used by `composer oe:push-spartan`)
 4. Re-runs `composer install` so `post-install-cmd` installs `.githooks/pre-commit` into `.git/hooks/`
 
 ### Option 2: Clone / Existing Repository Setup
@@ -393,7 +393,7 @@ See [docs/release.md](docs/release.md) for full setup, branch guard configuratio
 
 ## CI, Commits & Push Workflow
 
-- Run `composer push:spartan` to execute `composer oe:prep` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
+- Run `composer oe:push-spartan` to execute `composer oe:prep` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
 - Follow the commit format defined in [.gitmessage](.gitmessage) (`<type> | <scope>: <short summary>`). See [docs/commits.md](docs/commits.md) for commit guidelines.
 
 ---

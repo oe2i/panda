@@ -128,7 +128,7 @@
             "Composer\\Config::disableProcessTimeout",
             "@test"
         ],
-        "push:spartan": [
+        "oe:push-spartan": [
             "@oe:prep",
             "git push origin spartan"
         ],
