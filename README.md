@@ -105,11 +105,13 @@ This runs:
 
 ## Initialization
 
-After setting up a new project, customize your application name and URL in `.env`:
+After setting up a new project, run the interactive initializer to configure your project branding and database in `.env` (creating `.env` from `.env.example` if it does not exist):
 
 ```bash
 php artisan panda:init
 ```
+
+This prompts for `PROJECT_NAME`, `PROJECT_DOMAIN`, `PROJECT_EMAIL`, and `DB_CONNECTION` (plus `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` for non-SQLite drivers).
 
 See [docs/initialization.md](docs/initialization.md) for additional post-setup initialization steps (publishing Laravel stubs, mail views, and notification templates).
 
