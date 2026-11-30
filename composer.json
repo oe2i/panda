@@ -128,8 +128,8 @@
             "Composer\\Config::disableProcessTimeout",
             "@test"
         ],
-        "push:spartan": [
-            "@ci:check",
+        "oe:push-spartan": [
+            "@oe:prep",
             "git push origin spartan"
         ],
         "types:check": [
@@ -196,11 +196,17 @@
         "oe:mutate": "pest --mutate",
         "oe:pint": "pint --parallel",
         "oe:pint-check": "pint --test",
+        "oe:peck": "peck",
         "oe:profanity": "pest --profanity app tests",
         "oe:rector": "rector",
         "oe:rector-dry": "rector process --dry-run",
         "oe:stan": "phpstan analyse --memory-limit=2G",
-        "oe:type": "pest --type-coverage --memory-limit=2G --min=90 --coverage-filter=app --coverage-filter=routes",
+        "oe:prep": [
+            "@oe:care",
+            "@oe:peck",
+            "@test"
+        ],
+        "oe:type": "pest --type-coverage --memory-limit=2G --min=100 --coverage-filter=app --coverage-filter=routes",
         "oe:care": [
             "@php -r \"print(PHP_EOL.'▶ Running profanity check…'.PHP_EOL);\"",
             "@oe:profanity",
@@ -213,6 +219,18 @@
             "@php -r \"print(PHP_EOL.'▶ Running phpstan…'.PHP_EOL);\"",
             "@oe:stan"
         ]
+    },
+    "scripts-descriptions": {
+        "setup": "Install dependencies, initialize .env and SQLite, migrate, and build assets",
+        "dev": "Start the local development server, queue/logs, and Vite+ dev server",
+        "lint": "Apply Rector and Pint formatting fixes",
+        "lint:check": "Verify Pint formatting and Rector rules without modifying files",
+        "types:check": "Run PHPStan static analysis",
+        "test:type-coverage": "Enforce 100% Pest type coverage",
+        "test": "Clear caches and run lint, types, Peck, and Pest test suite",
+        "ci:check": "Run the full CI verification suite",
+        "oe:care": "Run profanity, type coverage, test coverage, Pint, and PHPStan",
+        "oe:peck": "Run Peck spell/typo checker"
     },
     "extra": {
         "laravel": {

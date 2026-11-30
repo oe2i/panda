@@ -81,7 +81,7 @@ composer install
 This:
 1. Initializes a new Git repository on the `main` branch
 2. Stages and creates the initial commit on `main`
-3. Creates and switches to the `spartan` development branch (used by `composer push:spartan`)
+3. Creates and switches to the `spartan` development branch (used by `composer oe:push-spartan`)
 4. Re-runs `composer install` so `post-install-cmd` installs `.githooks/pre-commit` into `.git/hooks/`
 
 ### Option 2: Clone / Existing Repository Setup
@@ -105,7 +105,13 @@ This runs:
 
 ## Initialization
 
-After setting up a new project, see [docs/initialization.md](docs/initialization.md) for post-setup initialization steps (publishing Laravel stubs, mail views, and notification templates).
+After setting up a new project, customize your application name and URL in `.env`:
+
+```bash
+php artisan panda:init
+```
+
+See [docs/initialization.md](docs/initialization.md) for additional post-setup initialization steps (publishing Laravel stubs, mail views, and notification templates).
 
 ---
 
@@ -117,11 +123,14 @@ Start the development environment (server, queue/logs, and Vite+ dev server):
 composer dev
 ```
 
-Or run the frontend dev server / production build individually:
+Or run the frontend dev server, production build, linting, formatting, and browser tests individually:
 
 ```bash
-npm run dev     # Starts Vite+ dev server (vp dev)
-npm run build   # Builds production assets (vp build)
+npm run dev           # Starts Vite+ dev server (vp dev)
+npm run build         # Builds production assets (vp build)
+npm run lint          # Lints frontend assets (vp lint)
+npm run format        # Formats frontend assets (vp fmt)
+npm run test:browser  # Runs Pest browser tests
 ```
 
 ---
@@ -219,7 +228,9 @@ Additional convenience scripts for testing, quality checks, cache clearing, and 
 
 | Command | Description |
 | --- | --- |
+| `composer oe:prep` | Run `oe:care`, `oe:peck`, and `composer test` (full pre-push local check) |
 | `composer oe:care` | Run profanity check, type coverage, Pint, and PHPStan in sequence |
+| `composer oe:peck` | Run Peck spell/typo checker |
 | `composer oe:check` | Validate `composer.json`, platform reqs, security audit, and direct outdated packages |
 | `composer oe:health` | Run `composer diagnose`, full outdated list, and dependency tree |
 | `composer oe:clear` | Clear cache, config, route, and view caches |
@@ -382,7 +393,7 @@ See [docs/release.md](docs/release.md) for full setup, branch guard configuratio
 
 ## CI, Commits & Push Workflow
 
-- Run `composer push:spartan` to execute `composer ci:check` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
+- Run `composer oe:push-spartan` to execute `composer oe:prep` locally before pushing to `spartan`. See [docs/ci.md](docs/ci.md) for details on local checks and GitHub Actions CI.
 - Follow the commit format defined in [.gitmessage](.gitmessage) (`<type> | <scope>: <short summary>`). See [docs/commits.md](docs/commits.md) for commit guidelines.
 
 ---

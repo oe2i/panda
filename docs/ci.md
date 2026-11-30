@@ -7,7 +7,7 @@ Panda splits quality checks between local development and GitHub Actions so `spa
 Use the custom Composer script to run the full local CI suite before pushing to `spartan`:
 
 ```bash
-composer push:spartan
+composer oe:push-spartan
 ```
 
 This runs:
