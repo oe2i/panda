@@ -23,7 +23,7 @@
 <summary>Table of Contents</summary>
 
 - [Requirements](#requirements)
-- [Quick Setup (via Composer)](#quick-setup-via-composer)
+- [Quick Setup](#quick-setup)
 - [Initialization](#initialization)
 - [Development](#development)
 - [Included Packages & What They Do](#included-packages--what-they-do)
@@ -46,9 +46,11 @@
 
 ---
 
-## Quick Setup (via Composer)
+## Quick Setup
 
-### Option 1: Create a New Project via Composer
+Choose **one** of the two setup methods below, then continue to [Initialization](#initialization).
+
+#### Method I: *Setup via Composer (`create-project`)*
 
 ```bash
 composer create-project oe2i/panda panda
@@ -61,6 +63,18 @@ When creating a project via Composer, `post-root-package-install` and `post-crea
 3. Create `database/database.sqlite` (if missing)
 4. Run `php artisan migrate --graceful --ansi`
 
+Optionally, initialize Git with the `main` + `spartan` branch workflow and install the pre-commit hook:
+
+```bash
+git init -b main
+git add .
+git commit -m "chore | setup: initialize project"
+git switch -c spartan
+composer oe:hooks-install
+```
+
+> **Note:** `composer oe:hooks-install` copies `.githooks/pre-commit` into `.git/hooks/` (which `create-project` could not do before `.git/` existed).
+
 Then install frontend dependencies and build assets:
 
 ```bash
@@ -68,32 +82,18 @@ npm install
 npm run build
 ```
 
-Optionally, initialize Git with the `main` + `spartan` branch workflow:
+#### Method II: *Clone Repository via Git (`git clone`)*
+
+If you cloned the repository directly, run the built-in Composer setup script:
 
 ```bash
-git init -b main
-git add .
-git commit -m "chore | setup: initialize project"
-git switch -c spartan
-composer install
-```
-
-This:
-1. Initializes a new Git repository on the `main` branch
-2. Stages and creates the initial commit on `main`
-3. Creates and switches to the `spartan` development branch (used by `composer oe:push-spartan`)
-4. Re-runs `composer install` so `post-install-cmd` installs `.githooks/pre-commit` into `.git/hooks/`
-
-### Option 2: Clone / Existing Repository Setup
-
-If you cloned the repository directly (`git clone https://github.com/oe2i/panda.git my-app`), run the built-in Composer setup script:
-
-```bash
+git clone https://github.com/oe2i/panda.git my-app
+cd my-app
 composer setup
 ```
 
 This runs:
-1. `composer install`
+1. `composer install` (including installing `.githooks/pre-commit` into `.git/hooks/`)
 2. Copies `.env.example` to `.env` (if missing)
 3. `php artisan key:generate`
 4. Creates `database/database.sqlite` (if missing)

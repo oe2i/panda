@@ -149,11 +149,14 @@
             "@php artisan view:clear --ansi"
         ],
         "post-install-cmd": [
-            "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
+            "@oe:hooks-install"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
             "@php artisan boost:update --ansi --no-interaction",
+            "@oe:hooks-install"
+        ],
+        "oe:hooks-install": [
             "@php -r \"if (is_dir('.git') && file_exists('.githooks/pre-commit')) { is_dir('.git/hooks') || mkdir('.git/hooks', 0777, true); copy('.githooks/pre-commit', '.git/hooks/pre-commit'); chmod('.git/hooks/pre-commit', 0755); }\""
         ],
         "post-root-package-install": [
