@@ -132,6 +132,7 @@
             "@oe:prep",
             "git push origin spartan"
         ],
+        "oe:first-push": "@php scripts/first-push.php",
         "types:check": [
             "phpstan analyse --memory-limit=2G"
         ],

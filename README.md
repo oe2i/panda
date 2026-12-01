@@ -31,6 +31,7 @@
 - [Release Management](#release-management)
 - [CI, Commits & Push Workflow](#ci-commits--push-workflow)
 - [Changelog](#changelog)
+- [Contributing](#contributing)
 
 </details>
 
@@ -47,10 +48,6 @@
 ---
 
 ## Quick Setup
-
-Choose **one** of the two setup methods below, then continue to [Initialization](#initialization).
-
-#### Method I: *Setup via Composer (`create-project`)*
 
 ```bash
 composer create-project oe2i/panda panda
@@ -73,6 +70,12 @@ git switch -c spartan
 composer oe:hooks-install
 ```
 
+If pushing to a new empty GitHub repository, run `composer oe:first-push` (it prompts for your repository URL and pushes `main` first so GitHub sets it as the default branch, then pushes `spartan`):
+
+```bash
+composer oe:first-push
+```
+
 > **Note:** `composer oe:hooks-install` copies `.githooks/pre-commit` into `.git/hooks/` (which `create-project` could not do before `.git/` existed).
 
 Then install frontend dependencies and build assets:
@@ -81,25 +84,6 @@ Then install frontend dependencies and build assets:
 npm install
 npm run build
 ```
-
-#### Method II: *Clone Repository via Git (`git clone`)*
-
-If you cloned the repository directly, run the built-in Composer setup script:
-
-```bash
-git clone https://github.com/oe2i/panda.git my-app
-cd my-app
-composer setup
-```
-
-This runs:
-1. `composer install` (including installing `.githooks/pre-commit` into `.git/hooks/`)
-2. Copies `.env.example` to `.env` (if missing)
-3. `php artisan key:generate`
-4. Creates `database/database.sqlite` (if missing)
-5. `php artisan migrate --force`
-6. `npm install`
-7. `npm run build`
 
 ---
 
@@ -403,6 +387,12 @@ See [docs/release.md](docs/release.md) for full setup, branch guard configuratio
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for a history of notable changes, grouped by `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, and `Security`.
+
+---
+
+## Contributing
+
+Want to contribute to Panda or set up a cloned repository? See [docs/contributing.md](docs/contributing.md).
 
 ---
 
