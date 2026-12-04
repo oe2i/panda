@@ -99,6 +99,8 @@ This prompts for `PROJECT_NAME`, `PROJECT_DOMAIN`, `PROJECT_EMAIL`, and `DB_CONN
 
 See [docs/initialization.md](docs/initialization.md) for additional post-setup initialization steps (publishing Laravel stubs, mail views, and notification templates).
 
+See [docs/converse.md](docs/converse.md) for configuring Laravel Converse and AI chat bots.
+
 ---
 
 ## Development
