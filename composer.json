@@ -137,6 +137,8 @@
         "types:check": [
             "phpstan analyse --memory-limit=2G"
         ],
+        "oe:init": "@php artisan panda:init",
+        "oe:release": "@php scripts/release.php --ci",
         "release": "@php scripts/release.php",
         "test": [
             "@php artisan config:clear --ansi",
