@@ -11,16 +11,16 @@ use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
 use Laravel\Ai\Providers\Tools\ProviderTool;
-use Stringable;
 
 final class Assistant implements Agent, Conversational, HasTools
 {
-    use Promptable, RemembersConversations;
+    use Promptable;
+    use RemembersConversations;
 
     /**
      * Get the instructions that the agent should follow.
      */
-    public function instructions(): Stringable|string
+    public function instructions(): string
     {
         return <<<'MD'
         You are a helpful assistant.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Ai\Agents\Assistant;
 use Laravel\Converse\Facades\Converse;
 

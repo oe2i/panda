@@ -64,6 +64,8 @@ return new class extends Migration
      */
     public function getConnection(): ?string
     {
-        return config('converse.storage.connection') ?? parent::getConnection();
+        $connection = config('converse.storage.connection');
+
+        return is_string($connection) && $connection !== '' ? $connection : parent::getConnection();
     }
 };
