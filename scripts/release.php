@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$allowedBranch = 'main';
+$allowedBranch = 'spartan';
 $currentBranch = trim((string) shell_exec('git rev-parse --abbrev-ref HEAD'));
 
 if ($currentBranch !== $allowedBranch) {
@@ -10,17 +10,39 @@ if ($currentBranch !== $allowedBranch) {
     exit(1);
 }
 
-$bump = $argv[1] ?? null;
-$preFlag = $argv[2] ?? null;
+$args = array_values(array_filter(array_slice($argv, 1), static fn (string $arg): bool => $arg !== '--ci'));
+$runCi = in_array('--ci', $argv, true);
+
+$bump = $args[0] ?? null;
+$preFlag = $args[1] ?? null;
 $preMap = ['--alpha' => 'alpha', '--beta' => 'beta', '--rc' => 'rc'];
 $preType = $preMap[$preFlag] ?? null;
 
 if (! in_array($bump, ['major', 'minor', 'patch'], true) || ($preFlag !== null && $preType === null)) {
-    fwrite(STDERR, "Usage: composer release -- <major|minor|patch> [--alpha|--beta|--rc]\n");
+    fwrite(STDERR, "Usage: composer oe:release -- <major|minor|patch> [--alpha|--beta|--rc]\n");
     exit(1);
 }
 
-$latestTag = trim((string) shell_exec('git describe --tags --abbrev=0 2>NUL'));
+if ($runCi) {
+    passthru('composer oe:push-spartan', $ciExit);
+    if ($ciExit !== 0) {
+        exit($ciExit);
+    }
+}
+
+$nullRedirect = DIRECTORY_SEPARATOR === '\\' ? '2>NUL' : '2>/dev/null';
+$tagsOutput = trim((string) shell_exec("git tag --sort=-v:refname {$nullRedirect}"));
+$latestTag = '';
+
+if ($tagsOutput !== '') {
+    foreach (explode("\n", $tagsOutput) as $tag) {
+        $tag = trim($tag);
+        if (preg_match('/^v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/', $tag) === 1) {
+            $latestTag = $tag;
+            break;
+        }
+    }
+}
 
 if ($latestTag === '') {
     $newTag = $preType !== null ? "v1.0.0-{$preType}.1" : 'v1.0.0';
@@ -58,6 +80,19 @@ if ($latestTag === '') {
 
 echo "Bumping {$bump}: ".($latestTag !== '' ? $latestTag : 'none')." -> {$newTag}\n";
 
+foreach ([
+    'git checkout main',
+    'git merge spartan',
+    'git push origin main',
+] as $cmd) {
+    passthru($cmd, $cmdExit);
+    if ($cmdExit !== 0) {
+        fwrite(STDERR, "Failed running '{$cmd}'.\n");
+        passthru('git checkout spartan');
+        exit($cmdExit);
+    }
+}
+
 passthru("git tag -a {$newTag} -m \"Release {$newTag}\"", $tagExit);
 if ($tagExit !== 0) {
     fwrite(STDERR, "Failed to create git tag {$newTag}.\n");
@@ -82,4 +117,10 @@ if ($preType !== null) {
     }
 }
 
-echo "Released {$newTag} successfully.\n";
+passthru('git checkout spartan', $checkoutExit);
+if ($checkoutExit !== 0) {
+    fwrite(STDERR, "Released {$newTag}, but failed to switch back to '{$allowedBranch}'.\n");
+    exit($checkoutExit);
+}
+
+echo "Released {$newTag} on main and switched back to {$allowedBranch}.\n";

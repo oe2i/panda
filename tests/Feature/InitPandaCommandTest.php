@@ -21,6 +21,8 @@ it('updates PROJECT_NAME, PROJECT_DOMAIN, PROJECT_EMAIL, and database settings i
             '--db-database' => 'acme_db',
             '--db-username' => 'acme_user',
             '--db-password' => 'secret',
+            '--ai-provider' => 'gemini',
+            '--ai-key' => 'test-gemini-key',
         ])
             ->assertSuccessful();
 
@@ -34,7 +36,8 @@ it('updates PROJECT_NAME, PROJECT_DOMAIN, PROJECT_EMAIL, and database settings i
             ->toContain('DB_PORT=3306')
             ->toContain('DB_DATABASE=acme_db')
             ->toContain('DB_USERNAME=acme_user')
-            ->toContain('DB_PASSWORD=secret');
+            ->toContain('DB_PASSWORD=secret')
+            ->toContain('GEMINI_API_KEY=test-gemini-key');
     } finally {
         if ($original !== null) {
             File::put($envPath, $original);
@@ -57,6 +60,7 @@ it('creates .env from .env.example if .env does not exist', function (): void {
             '--email' => 'hi@newapp.test',
             '--db' => 'sqlite',
         ])
+            ->expectsConfirmation('Configure an AI provider now?', 'no')
             ->assertSuccessful();
 
         expect(File::exists($envPath))->toBeTrue();

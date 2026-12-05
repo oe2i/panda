@@ -9,6 +9,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
+use function Laravel\Prompts\confirm;
 use function Laravel\Prompts\password;
 use function Laravel\Prompts\select;
 use function Laravel\Prompts\text;
@@ -23,7 +24,9 @@ use function Laravel\Prompts\text;
         {--db-port= : The database port}
         {--db-database= : The database name}
         {--db-username= : The database username}
-        {--db-password= : The database password}')]
+        {--db-password= : The database password}
+        {--ai-provider= : The AI provider (openai, gemini, anthropic)}
+        {--ai-key= : The AI provider API key}')]
 final class InitPandaCommand extends Command
 {
     /**
@@ -82,6 +85,11 @@ final class InitPandaCommand extends Command
             $updated = $this->replaceEnvValue($updated, 'DB_PASSWORD', $dbPassword);
         }
 
+        $aiConfig = $this->resolveAiConfig();
+        if ($aiConfig !== null) {
+            $updated = $this->replaceEnvValue($updated, $aiConfig['env_key'], $aiConfig['api_key']);
+        }
+
         File::put($envPath, $updated);
 
         $this->components->info("Updated .env for \"{$name}\" ({$domain}) with {$dbDriver} database.");
@@ -138,6 +146,50 @@ final class InitPandaCommand extends Command
             ],
             default: 'sqlite',
         );
+    }
+
+    /**
+     * @return array{env_key: string, api_key: string}|null
+     */
+    private function resolveAiConfig(): ?array
+    {
+        $providerOption = $this->option('ai-provider');
+        $keyOption = $this->option('ai-key');
+
+        if (is_string($providerOption) && $providerOption !== '') {
+            $envKey = $this->aiEnvKeyForProvider($providerOption);
+            $apiKey = is_string($keyOption) ? $keyOption : ($this->input->isInteractive() ? password(label: "{$envKey}") : '');
+
+            return $apiKey !== '' ? ['env_key' => $envKey, 'api_key' => $apiKey] : null;
+        }
+
+        if (! $this->input->isInteractive() || ! confirm(label: 'Configure an AI provider now?', default: false)) {
+            return null;
+        }
+
+        $provider = (string) select(
+            label: 'AI provider',
+            options: [
+                'gemini' => 'Gemini',
+                'openai' => 'OpenAI',
+                'anthropic' => 'Anthropic',
+            ],
+            default: 'gemini',
+        );
+
+        $envKey = $this->aiEnvKeyForProvider($provider);
+        $apiKey = password(label: $envKey);
+
+        return $apiKey !== '' ? ['env_key' => $envKey, 'api_key' => $apiKey] : null;
+    }
+
+    private function aiEnvKeyForProvider(string $provider): string
+    {
+        return match (strtolower($provider)) {
+            'gemini' => 'GEMINI_API_KEY',
+            'anthropic' => 'ANTHROPIC_API_KEY',
+            default => 'OPENAI_API_KEY',
+        };
     }
 
     private function replaceEnvValue(string $content, string $key, string $value): string
