@@ -77,6 +77,9 @@ If pushing to a new empty GitHub repository, run `composer oe:first-push` (it pr
 
 ```bash
 composer oe:first-push
+
+# On Windows (if Composer runs non-interactively):
+php scripts/first-push.php
 ```
 
 > **Note:** `composer oe:hooks-install` copies `.githooks/pre-commit` into `.git/hooks/` (which `create-project` could not do before `.git/` existed).
