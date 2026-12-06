@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>🐼 PANDA</h1>
+<h1>🐼Panda</h1>
 <p><strong>Opinionated Laravel 13 Starter Kit</strong></p>
 
 [![CI](https://github.com/oe2i/panda/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/ci.yml)
