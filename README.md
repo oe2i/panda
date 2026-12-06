@@ -1,19 +1,21 @@
 <div align="center">
 
 <h1>🐼 PANDA</h1>
-<p><strong>Opinionated Laravel 13 Starter Kit</strong> <a href="https://oe2i.com"><img src="https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square" alt="© 2026 Oe2i™" valign="middle" /></a></p>
+<p><strong>Opinionated Laravel 13 Starter Kit</strong></p>
 
 [![CI](https://github.com/oe2i/panda/actions/workflows/ci.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/ci.yml)
-[![Tests](https://github.com/oe2i/panda/actions/workflows/tests.yml/badge.svg)](https://github.com/oe2i/panda/actions/workflows/tests.yml)
-[![Latest Release](https://img.shields.io/github/v/release/oe2i/panda?style=flat-square)](https://github.com/oe2i/panda/releases)
-[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/panda?style=flat-square)](https://packagist.org/packages/oe2i/panda)
-[![License](https://img.shields.io/github/license/oe2i/panda?style=flat-square)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/oe2i/panda/tests.yml?style=flat-square&label=Tests)](https://github.com/oe2i/panda/actions/workflows/tests.yml)
+[![Latest Release](https://img.shields.io/github/v/release/oe2i/panda?style=flat-square&include_prereleases&label=Latest%20Release)](https://github.com/oe2i/panda/releases)
+[![Total Downloads](https://img.shields.io/packagist/dt/oe2i/panda?style=flat-square&label=Downloads)](https://packagist.org/packages/oe2i/panda)
+[![License](https://img.shields.io/github/license/oe2i/panda?style=flat-square&label=License)](LICENSE)
 
 [![PHP](https://img.shields.io/badge/PHP-8.5%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen?style=flat-square)](phpstan.neon)
 [![Pint](https://img.shields.io/badge/Code%20Style-Pint-orange?style=flat-square)](pint.json)
-[![Creator](https://img.shields.io/badge/Creator-Anthony%20Osawere,%20AO%E2%84%A2-blue?style=flat-square)](https://osawere.com)
+[![Rector](https://img.shields.io/badge/Rector-Laravel%2013-green?style=flat-square)](rector.php)
+[![Creator](https://img.shields.io/badge/Creator-AO%E2%84%A2-blue?style=flat-square)](https://osawere.com)
+[![© 2026 Oe2i™](https://img.shields.io/badge/%C2%A9%202026-Oe2i%E2%84%A2-black?style=flat-square)](https://oe2i.com)
 
 </div>
 
@@ -40,6 +42,7 @@
 ## Requirements
 
 - **PHP** `^8.5`
+- **Laravel** `^13.0`
 - **Composer** `^2.x`
 - **Node.js & npm** (for Vite+, Tailwind CSS v4, and Playwright)
 - **Database**: SQLite (default), MySQL, or PostgreSQL
@@ -410,5 +413,7 @@ Want to contribute to Panda or set up a cloned repository? See [docs/contributin
 - 🐛 [Issues](https://github.com/oe2i/panda/issues)
 
 ---
+
+Copyright © 2026 [Oe2i™](https://oe2i.com).
 
 Copyright © 2026 [Oe2i™](https://oe2i.com).
