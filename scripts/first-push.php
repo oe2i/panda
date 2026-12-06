@@ -4,9 +4,38 @@ declare(strict_types=1);
 
 require __DIR__.'/../vendor/autoload.php';
 
+use Laravel\Prompts\Prompt;
+use Laravel\Prompts\TextPrompt;
+
 use function Laravel\Prompts\error;
 use function Laravel\Prompts\info;
 use function Laravel\Prompts\text;
+
+Prompt::fallbackWhen(PHP_OS_FAMILY === 'Windows');
+
+TextPrompt::fallbackUsing(function (TextPrompt $prompt): string {
+    while (true) {
+        echo $prompt->label.': ';
+        $value = trim((string) fgets(STDIN));
+
+        if ($prompt->required && $value === '') {
+            echo "Required.\n";
+
+            continue;
+        }
+
+        if ($prompt->validate !== null) {
+            $validationError = ($prompt->validate)($value);
+            if ($validationError !== null) {
+                echo $validationError."\n";
+
+                continue;
+            }
+        }
+
+        return $value;
+    }
+});
 
 $repoUrl = text(
     label: 'Repository URL (e.g. https://github.com/username/repo.git)',
